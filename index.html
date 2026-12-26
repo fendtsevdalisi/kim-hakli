@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Kim haklı?</title>
+<meta name="claude:search" content="Kim haklı sorusunu soran iki düğmeli şaka oyunu. Ben haklıydım düğmesine her basışta Bedir haklıydı düğmesi büyür ve sonunda tüm ekranı kaplar. Sarı zemin, kırmızı ve beyaz düğmeler, eğilen bir terazi çizimi. Kaçan düğme, prank page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:#ffcf33;color:#2b0a12;font:700 18px/1.3 "Baloo 2",ui-rounded,system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+main{position:fixed;top:0;left:0;right:0;bottom:0;overflow:hidden}
+header{position:absolute;top:0;left:0;right:0;height:42%;padding:20px 16px 14px;display:flex;flex-direction:column;align-items:center}
+header svg{flex:1;min-height:0;width:100%}
+h1{margin:6px 0 0;font-size:clamp(42px,13vw,64px);line-height:1.05;font-weight:800;text-align:center}
+button{font:inherit;font-weight:800;border:0;cursor:pointer;touch-action:manipulation;color:inherit}
+button:focus-visible{outline:4px solid #2b0a12;outline-offset:-8px}
+#b,#s{position:absolute;overflow:hidden;margin:0;padding:0;line-height:1.05;-webkit-appearance:none;appearance:none}
+#b{z-index:2;left:6%;top:42%;width:88%;height:22%;border-radius:28px;background:#df1f3d;color:#fff;font-size:32px}
+#s{left:6%;top:68%;width:88%;height:22%;border-radius:28px;background:#fff;color:#2b0a12;font-size:32px}
+#win{position:absolute;top:0;left:0;right:0;bottom:0;z-index:3;background:#df1f3d;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+#win[hidden]{display:none}
+#win svg{width:min(52vw,220px)}
+#win h2{margin:0;font-size:clamp(42px,13vw,64px);line-height:1.05}
+#win p{margin:0;font-size:21px}
+#r{margin-top:18px;min-height:52px;padding:0 28px;border-radius:26px;background:#ffcf33;color:#2b0a12}
+@media(prefers-reduced-motion:no-preference){#b,#s{-webkit-transition:left .3s,top .3s,width .3s,height .3s,font-size .3s;transition:left .3s,top .3s,width .3s,height .3s,font-size .3s}#win svg{animation:p 1s ease-in-out infinite alternate}@keyframes p{to{transform:scale(1.08)}}}
+</style></head><body>
+<main id="m">
+<header>
+<svg viewBox="0 0 240 150" aria-hidden="true">
+<path d="M114 30h12v104h-12z" fill="#2b0a12"/><path d="M78 146q0-16 42-16t42 16z" fill="#2b0a12"/>
+<g id="beam"><path d="M34 34h172" stroke="#2b0a12" stroke-width="9" stroke-linecap="round"/>
+<path d="M38 36 14 88h48zM202 36l-24 52h48z" fill="none" stroke="#2b0a12" stroke-width="3" stroke-linejoin="round"/>
+<path d="M38 84C24 72 23 60 31 60q5 0 7 5 2-5 7-5c8 0 7 12-7 24z" fill="#df1f3d"/>
+<path d="M202 84c-14-12-15-24-7-24q5 0 7 5 2-5 7-5c8 0 7 12-7 24z" fill="#fff"/>
+<path d="M8 86h60q-4 22-30 22T8 86z" fill="#df1f3d"/><path d="M172 86h60q-4 22-30 22t-30-22z" fill="#fff"/></g>
+<circle cx="120" cy="34" r="12" fill="#df1f3d" stroke="#2b0a12" stroke-width="5"/>
+</svg>
+<h1>Kim haklı?</h1>
+</header>
+<button id="b">Bedir haklıydı</button>
+<button id="s">Ben haklıydım</button>
+<section id="win" hidden>
+<svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 88C4 54-2 34 6 17 16-3 42 0 50 20 58 0 84-3 94 17c8 17 2 37-44 71z" fill="#fff"/><path d="M17 34q-1-15 12-19" fill="none" stroke="#ffb3c0" stroke-width="6" stroke-linecap="round"/></svg>
+<h2 id="h" tabindex="-1" style="outline:0">Bedir haklıydı</h2><p>Hadi ara onu, gönlünü al</p>
+<button id="r">Baştan</button>
+</section>
+</main>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+var N=8,n=0,at=0,last=0;
+function put(e,l,t,w,h,f,r){var c=e.style;c.left=l+'%';c.top=t+'%';c.width=w+'%';c.height=h+'%';c.fontSize=f+'px';c.borderRadius=r+'px'}
+function draw(){
+  var t=n/N,k=1-t,w=24+64*k;
+  put($('b'),6*k,42*k,100-12*k,100-78*k,32+36*t,28*k);
+  put($('s'),(100-w)/2,100-32*k,w,22*k,Math.max(11,32*k),28*k);
+  $('beam').setAttribute('transform','rotate('+(-20*t)+' 120 34)');
+}
+function tap(id,fn){
+  var e=$(id);
+  function go(ev){ev.preventDefault();var d=Date.now();if(d-last<80)return;last=d;fn()}
+  e.addEventListener('touchend',go,{passive:false});
+  e.addEventListener('click',go);
+}
+tap('s',function(){if(n<N){n++;at=Date.now();draw()}});
+tap('b',function(){if(n===N&&Date.now()-at<600)return;$('win').hidden=false});
+tap('r',function(){n=0;$('win').hidden=true;draw()});
+draw();
+})();
+</script></body></html>
